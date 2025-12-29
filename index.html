@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rage of Cards</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/events.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app">
+        <!-- Header / Top Bar -->
+        <header id="header">
+            <!-- Row A: Identity & Currencies -->
+            <div class="topbar-row topbar-row-a">
+                <div class="player-identity">
+                    <div class="player-avatar" id="player-avatar">👤</div>
+                    <div class="player-details">
+                        <div class="player-name-row">
+                            <span class="player-name" id="player-name">Player</span>
+                            <span class="realm-badge" id="realm-badge">I</span>
+                        </div>
+                        <div class="player-subtext">
+                            <span id="player-level-text">Lv.1</span>
+                            <span class="separator">|</span>
+                            <span id="player-clan-text">No Clan</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="currencies">
+                    <div class="currency currency-gems" id="currency-gems">
+                        <span class="currency-icon">💎</span>
+                        <span class="currency-value" id="gems-value">0</span>
+                    </div>
+                    <div class="currency currency-gold" id="currency-gold">
+                        <span class="currency-icon">💰</span>
+                        <span class="currency-value" id="gold-value">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row B: Energy -->
+            <div class="topbar-row topbar-row-b">
+                <div class="stat-bar energy-bar">
+                    <div class="stat-bar-label">
+                        <span class="stat-icon">⚡</span>
+                        <span class="stat-name">ENR</span>
+                    </div>
+                    <div class="stat-bar-track">
+                        <div class="stat-bar-fill energy-fill" id="energy-fill"></div>
+                        <span class="stat-bar-text" id="energy-text">100 / 100</span>
+                    </div>
+                    <button class="stat-bar-add" id="btn-add-energy">+</button>
+                </div>
+            </div>
+
+            <!-- Row C: Experience -->
+            <div class="topbar-row topbar-row-c">
+                <div class="stat-bar exp-bar">
+                    <div class="stat-bar-label">
+                        <span class="stat-icon">✨</span>
+                        <span class="stat-name">EXP</span>
+                    </div>
+                    <div class="stat-bar-track">
+                        <div class="stat-bar-fill exp-fill" id="exp-fill"></div>
+                        <span class="stat-bar-text" id="exp-text">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row D: Battle Power -->
+            <div class="topbar-row topbar-row-d">
+                <div class="power-pills">
+                    <div class="power-pill power-atk">
+                        <span class="power-icon">⚔️</span>
+                        <span class="power-label">ATK</span>
+                        <span class="power-value" id="power-atk-value">0</span>
+                    </div>
+                    <div class="power-pill power-def">
+                        <span class="power-icon">🛡️</span>
+                        <span class="power-label">DEF</span>
+                        <span class="power-value" id="power-def-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Screen Container -->
+        <main id="screen-container">
+            <!-- Home Screen -->
+            <div class="screen active" id="screen-home">
+                <div class="screen-content">
+                    <!-- MY HEROES (Active Team) - TOP -->
+                    <div class="home-section">
+                        <div class="section-header">
+                            <h2 class="section-title">🦸 MY HEROES</h2>
+                            <span class="section-subtitle">Active Team</span>
+                        </div>
+                        <div class="active-team-container" id="active-team-slots">
+                            <!-- 5 hero slots rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Dragon Raid Event Banner - BELOW HEROES -->
+                    <div class="dragon-raid-banner-new" id="dragon-raid-banner">
+                        <!-- Animated Background -->
+                        <div class="drb-bg-effects">
+                            <div class="drb-glow-orb drb-orb-1"></div>
+                            <div class="drb-glow-orb drb-orb-2"></div>
+                            <div class="drb-glow-orb drb-orb-3"></div>
+                        </div>
+                        
+                        <!-- Gold Border Glow -->
+                        <div class="drb-border-glow"></div>
+                        
+                        <!-- Main Content -->
+                        <div class="drb-content">
+                            <!-- Left Section: Icon + Title -->
+                            <div class="drb-left">
+                                <div class="drb-icon-wrap">
+                                    <div class="drb-icon-glow"></div>
+                                    <div class="drb-icon">🐉</div>
+                                </div>
+                                <div class="drb-title-section">
+                                    <div class="drb-title-row">
+                                        <span class="drb-title">DRAGON RAID</span>
+                                        <span class="drb-new-badge">NEW</span>
+                                    </div>
+                                    <div class="drb-subtitle">Defeat the Ancient Dragon!</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Section: Timer + Rewards -->
+                            <div class="drb-right">
+                                <div class="drb-timer-pill">
+                                    <span class="drb-timer-icon">⏱️</span>
+                                    <span class="drb-timer-text" id="dragon-raid-timer">23:59:59</span>
+                                </div>
+                                <div class="drb-rewards-pill">
+                                    <span class="drb-rewards-text">2X REWARDS</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bottom HP Bar Section -->
+                        <div class="drb-hp-section">
+                            <div class="drb-hp-info">
+                                <span class="drb-hp-label">🔥 Boss HP</span>
+                                <span class="drb-hp-percent" id="dragon-hp-percent">100%</span>
+                            </div>
+                            <div class="drb-hp-bar-container">
+                                <div class="drb-hp-bar-bg">
+                                    <div class="drb-hp-bar-fill" id="dragon-hp-fill" style="width: 100%"></div>
+                                    <div class="drb-hp-bar-shine"></div>
+                                </div>
+                                <span class="drb-server-text">Server Progress</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Tap Arrow -->
+                        <div class="drb-arrow">
+                            <span>›</span>
+                        </div>
+                    </div>
+                    
+                    <div class="home-menu">
+                        <button class="menu-btn" data-action="cards">
+                            <span class="menu-icon">🃏</span>
+                            <span class="menu-label">My Cards</span>
+                        </button>
+                        <button class="menu-btn" data-action="deck">
+                            <span class="menu-icon">📚</span>
+                            <span class="menu-label">Deck</span>
+                        </button>
+                        <button class="menu-btn" data-action="shop">
+                            <span class="menu-icon">🛒</span>
+                            <span class="menu-label">Shop</span>
+                        </button>
+                        <button class="menu-btn" data-action="enhance">
+                            <span class="menu-icon">⬆️</span>
+                            <span class="menu-label">Enhance</span>
+                        </button>
+                        <button class="menu-btn" data-action="evolve">
+                            <span class="menu-icon">🔄</span>
+                            <span class="menu-label">Evolve</span>
+                        </button>
+                        <button class="menu-btn" data-action="daily">
+                            <span class="menu-icon">🎁</span>
+                            <span class="menu-label">Daily</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quest Screen -->
+            <div class="screen" id="screen-quest">
+                <div class="screen-content">
+                    <div class="screen-header">
+                        <h1>⚔️ Quest</h1>
+                        <p class="screen-subtitle">Explore dungeons and defeat monsters</p>
+                    </div>
+                    <div class="quest-area">
+                        <div class="area-info">
+                            <span class="area-name" id="area-name">Area 1: Mystic Forest</span>
+                            <span class="area-progress" id="area-progress">Stage 1/10</span>
+                        </div>
+                        <div class="quest-stages" id="quest-stages">
+                            <!-- Stages will be rendered here -->
+                        </div>
+                    </div>
+                    <div class="quest-rewards" style="margin-top: 16px; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                        <div style="font-size: 12px; color: #a0a0a0; margin-bottom: 8px;">Stage Rewards</div>
+                        <div style="display: flex; gap: 16px; justify-content: center;">
+                            <span>💰 Gold</span>
+                            <span>✨ EXP</span>
+                            <span>🃏 Cards</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Battle Screen -->
+            <div class="screen" id="screen-battle">
+                <div class="screen-content">
+                    <div class="screen-header">
+                        <h1>🛡️ PvP Arena</h1>
+                        <p class="screen-subtitle">Challenge other players</p>
+                    </div>
+                    
+                    <div class="pvp-rank-display" style="text-align: center; padding: 16px; background: linear-gradient(180deg, #2d1b4e 0%, #1a0a2e 100%); border: 2px solid #6b3fa0; border-radius: 12px; margin-bottom: 16px;">
+                        <div style="font-size: 12px; color: #a0a0a0; margin-bottom: 4px;">Your Rank</div>
+                        <div style="font-size: 32px; font-weight: bold; color: #ffd700;" id="pvp-rank">1000</div>
+                        <div style="font-size: 11px; color: #4ade80; margin-top: 4px;">
+                            <span id="win-streak">0</span> Win Streak 🔥
+                        </div>
+                    </div>
+                    
+                    <div class="battle-stats">
+                        <div class="stat-box">
+                            <span class="stat-label">Attack Wins</span>
+                            <span class="stat-value" id="attack-wins">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Defense Wins</span>
+                            <span class="stat-value" id="defense-wins">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Battle Points</span>
+                            <span class="stat-value" id="battle-points">0</span>
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
+                        <div style="font-size: 12px; color: #a0a0a0; margin-bottom: 8px;">⚡ Cost: 10 Energy per battle</div>
+                        <div style="font-size: 11px; color: #808080;">Win to earn Battle Points and climb the ranks!</div>
+                    </div>
+                    
+                    <div class="battle-actions">
+                        <button class="action-btn primary" id="btn-find-opponent">⚔️ Find Opponent</button>
+                        <button class="action-btn secondary" id="btn-battle-log">📜 Battle Log</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guild Screen -->
+            <div class="screen" id="screen-guild">
+                <div class="screen-content">
+                    <div class="screen-header">
+                        <h1>👥 Guild</h1>
+                        <p class="screen-subtitle">Join forces with other players</p>
+                    </div>
+                    <div class="guild-content" id="guild-content">
+                        <div class="no-guild">
+                            <span class="no-guild-icon">🏰</span>
+                            <p>You are not in a guild</p>
+                            <button class="action-btn primary" id="btn-find-guild">Find Guild</button>
+                            <button class="action-btn secondary" id="btn-create-guild">Create Guild</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dragon Raid Screen -->
+            <div class="screen" id="screen-dragon-raid">
+                <div class="screen-content dragon-raid-screen">
+                    <div class="dragon-raid-header">
+                        <button class="back-btn" id="dragon-raid-back">‹ Back</button>
+                        <h1>🐉 DRAGON RAID</h1>
+                        <div class="dragon-raid-timer-large" id="dragon-raid-timer-large">00:00:00</div>
+                    </div>
+
+                    <div class="dragon-boss-area">
+                        <div class="dragon-boss-container">
+                            <div class="dragon-boss-icon" id="dragon-boss-icon">🐉</div>
+                            <div class="dragon-boss-effects" id="dragon-boss-effects"></div>
+                        </div>
+                        <div class="dragon-boss-name" id="dragon-boss-name">Ancient Fire Dragon</div>
+                        <div class="dragon-boss-level" id="dragon-boss-level">Level 50 World Boss</div>
+                        <div class="dragon-boss-hp-container">
+                            <div class="dragon-boss-hp-bar">
+                                <div class="dragon-boss-hp-fill" id="dragon-boss-hp-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="dragon-boss-hp-text">
+                                <span id="dragon-boss-hp-current">10,000,000</span>
+                                <span class="dragon-boss-hp-separator">/</span>
+                                <span id="dragon-boss-hp-max">10,000,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dragon-attack-section">
+                        <div class="dragon-your-damage">
+                            <span class="damage-label">Your Total Damage</span>
+                            <span class="damage-value" id="dragon-your-damage">0</span>
+                        </div>
+                        <div class="dragon-attacks-left">
+                            <span class="attacks-label">Attacks Today</span>
+                            <span class="attacks-value" id="dragon-attacks-today">0 / 10</span>
+                        </div>
+                        <button class="dragon-attack-btn" id="dragon-attack-btn">
+                            <span class="attack-btn-icon">⚔️</span>
+                            <span class="attack-btn-text">START BATTLE!</span>
+                            <span class="attack-btn-cost">⚡ 10 Energy</span>
+                        </button>
+                    </div>
+
+                    <div class="dragon-rankings-section">
+                        <div class="dragon-rankings-header">
+                            <h2>🏆 Damage Rankings</h2>
+                            <button class="refresh-btn" id="dragon-refresh-rankings">↻</button>
+                        </div>
+                        <div class="dragon-rankings-list" id="dragon-rankings-list">
+                            <!-- Rankings will be rendered here -->
+                        </div>
+                        <div class="dragon-your-rank">
+                            <span class="your-rank-label">Your Rank</span>
+                            <span class="your-rank-value" id="dragon-your-rank">#--</span>
+                        </div>
+                    </div>
+
+                    <div class="dragon-rewards-section">
+                        <h2>🎁 Raid Rewards</h2>
+                        <div class="dragon-rewards-tiers" id="dragon-rewards-tiers">
+                            <!-- Reward tiers will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dragon Battle Screen (Epic Battle Arena) -->
+            <div class="screen" id="screen-dragon-battle">
+                <div class="dragon-battle-arena" id="dragon-battle-arena">
+                    <!-- Battle will be rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- More Screen -->
+            <div class="screen" id="screen-more">
+                <div class="screen-content">
+                    <div class="screen-header">
+                        <h1>📋 More</h1>
+                    </div>
+                    <div class="more-menu">
+                        <button class="more-btn" data-action="rankings">
+                            <span class="more-icon">🏆</span>
+                            <span class="more-label">Rankings</span>
+                            <span class="more-arrow">›</span>
+                        </button>
+                        <button class="more-btn" data-action="events">
+                            <span class="more-icon">🐉</span>
+                            <span class="more-label">Events</span>
+                            <span class="more-arrow">›</span>
+                        </button>
+                        <button class="more-btn" data-action="chat">
+                            <span class="more-icon">💬</span>
+                            <span class="more-label">World Chat</span>
+                            <span class="more-arrow">›</span>
+                        </button>
+                        <button class="more-btn" data-action="settings">
+                            <span class="more-icon">⚙️</span>
+                            <span class="more-label">Settings</span>
+                            <span class="more-arrow">›</span>
+                        </button>
+                        <button class="more-btn" data-action="profile">
+                            <span class="more-icon">👤</span>
+                            <span class="more-label">Profile</span>
+                            <span class="more-arrow">›</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Navigation Bar -->
+        <nav id="nav-bar">
+            <button class="nav-btn active" data-screen="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-btn" data-screen="quest">
+                <span class="nav-icon">⚔️</span>
+                <span class="nav-label">Quest</span>
+            </button>
+            <button class="nav-btn" data-screen="battle">
+                <span class="nav-icon">🛡️</span>
+                <span class="nav-label">Battle</span>
+            </button>
+            <button class="nav-btn" data-screen="guild">
+                <span class="nav-icon">👥</span>
+                <span class="nav-label">Guild</span>
+            </button>
+            <button class="nav-btn" data-screen="more">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">More</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- JS Files - Order matters -->
+    <script src="js/utils.js"></script>
+    <script src="js/game-state.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/deck.js"></script>
+    <script src="js/summon.js"></script>
+    <script src="js/enhance.js"></script>
+    <script src="js/evolve.js"></script>
+    <script src="js/battle.js"></script>
+    <script src="js/guild.js"></script>
+    <script src="js/daily-rewards.js"></script>
+    <script src="js/rankings.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/event-dragon-raid.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

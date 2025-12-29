@@ -1,0 +1,1110 @@
+/* Card Styles */
+
+/* ==================== */
+/* RARITY COLORS */
+/* ==================== */
+:root {
+    --rarity-n: #808080;
+    --rarity-r: #2ecc71;
+    --rarity-sr: #3498db;
+    --rarity-ssr: #9b59b6;
+    --rarity-ur: #f39c12;
+}
+
+/* ==================== */
+/* HOME SCREEN - ACTIVE TEAM */
+/* ==================== */
+
+.home-section {
+    margin-bottom: 20px;
+}
+
+.section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.section-subtitle {
+    font-size: 11px;
+    color: #a0a0a0;
+}
+
+/* Active Team Container */
+.active-team-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 12px;
+    background: linear-gradient(180deg, rgba(45, 27, 78, 0.6) 0%, rgba(26, 10, 46, 0.8) 100%);
+    border: 2px solid #5d3b8e;
+    border-radius: 12px;
+}
+
+/* Hero Slot Base */
+.hero-slot {
+    position: relative;
+    width: 62px;
+    height: 96px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.hero-slot:active {
+    transform: scale(0.95);
+}
+
+/* Empty Hero Slot */
+.hero-slot.empty {
+    background: rgba(45, 27, 78, 0.4);
+    border: 2px dashed #5d3b8e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.hero-slot.empty:hover {
+    border-color: #8b5fc0;
+    background: rgba(45, 27, 78, 0.6);
+}
+
+.hero-slot.empty .slot-plus {
+    font-size: 24px;
+    color: #5d3b8e;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.hero-slot.empty .slot-text {
+    font-size: 8px;
+    color: #5d3b8e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Filled Hero Slot - Rarity Borders */
+.hero-slot.filled {
+    border: 2px solid #808080;
+    background: linear-gradient(180deg, #3d2b5e 0%, #1a0a2e 100%);
+}
+
+.hero-slot.rarity-N {
+    border-color: #808080;
+    box-shadow: 0 2px 8px rgba(128, 128, 128, 0.3);
+}
+
+.hero-slot.rarity-R {
+    border-color: #2ecc71;
+    box-shadow: 0 2px 8px rgba(46, 204, 113, 0.4);
+}
+
+.hero-slot.rarity-SR {
+    border-color: #3498db;
+    box-shadow: 0 2px 10px rgba(52, 152, 219, 0.5);
+}
+
+.hero-slot.rarity-SSR {
+    border-color: #9b59b6;
+    box-shadow: 0 2px 12px rgba(155, 89, 182, 0.5);
+}
+
+.hero-slot.rarity-UR {
+    border-color: #f39c12;
+    box-shadow: 0 2px 15px rgba(243, 156, 18, 0.6);
+    animation: urGlow 2s ease-in-out infinite;
+}
+
+@keyframes urGlow {
+    0%, 100% {
+        box-shadow: 0 2px 15px rgba(243, 156, 18, 0.6);
+    }
+    50% {
+        box-shadow: 0 2px 25px rgba(243, 156, 18, 0.9), 0 0 35px rgba(243, 156, 18, 0.4);
+    }
+}
+
+/* Hero Portrait */
+.hero-portrait {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    background: linear-gradient(180deg, rgba(61, 43, 94, 0.8) 0%, rgba(45, 27, 78, 0.6) 100%);
+    position: relative;
+}
+
+/* Stars Row */
+.hero-stars {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1px;
+    z-index: 2;
+}
+
+.hero-star {
+    font-size: 8px;
+    color: #ffd700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.hero-star.empty {
+    color: #404040;
+    opacity: 0.5;
+}
+
+/* Realm Badge */
+.hero-realm {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 8px;
+    font-weight: bold;
+    padding: 1px 4px;
+    background: linear-gradient(135deg, rgba(107, 63, 160, 0.9) 0%, rgba(74, 40, 112, 0.9) 100%);
+    border: 1px solid #8b5fc0;
+    border-radius: 3px;
+    color: #ffd700;
+    z-index: 2;
+}
+
+/* Hero Info Section */
+.hero-info {
+    padding: 4px;
+    background: linear-gradient(180deg, #1a0a2e 0%, #0f0f23 100%);
+    text-align: center;
+}
+
+.hero-name {
+    font-size: 8px;
+    font-weight: bold;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+    line-height: 1.2;
+}
+
+.hero-level {
+    font-size: 9px;
+    font-weight: bold;
+    color: #ffd700;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 1px 6px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* Rarity-specific name colors */
+.hero-slot.rarity-N .hero-name { color: #a0a0a0; }
+.hero-slot.rarity-R .hero-name { color: #2ecc71; }
+.hero-slot.rarity-SR .hero-name { color: #3498db; }
+.hero-slot.rarity-SSR .hero-name { color: #9b59b6; }
+.hero-slot.rarity-UR .hero-name { color: #f39c12; }
+
+/* Element Badge on Portrait */
+.hero-element {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    font-size: 12px;
+    z-index: 2;
+}
+
+/* Portrait Icon */
+.portrait-icon {
+    font-size: 32px;
+    z-index: 1;
+}
+
+/* Hero slot hover/active effects */
+.hero-slot.filled:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.hero-slot.filled:active {
+    transform: scale(0.95) translateY(0);
+}
+
+
+/* ==================== */
+/* CARD CONTAINER (General) */
+/* ==================== */
+
+/* Card Container */
+.card {
+    position: relative;
+    width: 100px;
+    height: 140px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:active {
+    transform: scale(0.98);
+}
+
+/* Card Rarity Borders */
+.card.rarity-common {
+    border: 2px solid #808080;
+    box-shadow: 0 2px 8px rgba(128, 128, 128, 0.3);
+}
+
+.card.rarity-uncommon {
+    border: 2px solid #2ecc71;
+    box-shadow: 0 2px 8px rgba(46, 204, 113, 0.3);
+}
+
+.card.rarity-rare {
+    border: 2px solid #3498db;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
+.card.rarity-epic {
+    border: 2px solid #9b59b6;
+    box-shadow: 0 2px 8px rgba(155, 89, 182, 0.3);
+}
+
+.card.rarity-legendary {
+    border: 2px solid #f39c12;
+    box-shadow: 0 2px 12px rgba(243, 156, 18, 0.5);
+    animation: legendaryGlow 2s ease-in-out infinite;
+}
+
+@keyframes legendaryGlow {
+    0%, 100% {
+        box-shadow: 0 2px 12px rgba(243, 156, 18, 0.5);
+    }
+    50% {
+        box-shadow: 0 2px 20px rgba(243, 156, 18, 0.8), 0 0 30px rgba(243, 156, 18, 0.4);
+    }
+}
+
+/* Card Image */
+.card-image {
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(180deg, #3d2b5e 0%, #2d1b4e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+
+/* Card Info */
+.card-info {
+    padding: 6px;
+    background: linear-gradient(180deg, #1a0a2e 0%, #0f0f23 100%);
+    height: 60px;
+}
+
+.card-name {
+    font-size: 10px;
+    font-weight: bold;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.card-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+}
+
+.card-stat {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.card-stat.atk { color: #e74c3c; }
+.card-stat.def { color: #3498db; }
+
+/* Card Level Badge */
+.card-level {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffd700;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+/* Card Element Badge */
+.card-element {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 16px;
+}
+
+/* Card Selection */
+.card.selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    color: #4ade80;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Card Grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 10px;
+}
+
+.card-grid.compact {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+/* Card List */
+.card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: linear-gradient(180deg, #2d1b4e 0%, #1a0a2e 100%);
+    border: 2px solid #5d3b8e;
+    border-radius: 10px;
+    gap: 12px;
+}
+
+.card-list-item .card-thumb {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #3d2b5e 0%, #2d1b4e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.card-list-item .card-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-list-item .card-name {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.card-list-item .card-stats {
+    font-size: 11px;
+}
+
+/* Deck Slot */
+.deck-slot {
+    width: 70px;
+    height: 98px;
+    border: 2px dashed #5d3b8e;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(45, 27, 78, 0.3);
+    transition: all 0.2s ease;
+}
+
+.deck-slot.empty {
+    opacity: 0.5;
+}
+
+.deck-slot.empty::after {
+    content: '+';
+    font-size: 24px;
+    color: #5d3b8e;
+}
+
+.deck-slot .card {
+    width: 100%;
+    height: 100%;
+}
+
+/* Deck Container */
+.deck-container {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.deck-container::-webkit-scrollbar {
+    height: 4px;
+}
+
+/* Card Preview Modal */
+.card-preview {
+    width: 200px;
+    margin: 0 auto;
+}
+
+.card-preview .card {
+    width: 100%;
+    height: 280px;
+}
+
+.card-preview .card-image {
+    height: 160px;
+    font-size: 80px;
+}
+
+.card-preview .card-info {
+    height: 120px;
+    padding: 12px;
+}
+
+.card-preview .card-name {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.card-preview .card-stats {
+    font-size: 14px;
+}
+
+.card-preview .card-description {
+    font-size: 11px;
+    color: #a0a0a0;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+/* ==================== */
+/* CARD BASE STYLES */
+/* ==================== */
+
+.card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: linear-gradient(180deg, #3d2b5e 0%, #1a0a2e 100%);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card:active {
+    transform: scale(0.98);
+}
+
+/* Card Sizes */
+.card-small {
+    width: 70px;
+    height: 105px;
+}
+
+.card-normal {
+    width: 100px;
+    height: 150px;
+}
+
+.card-large {
+    width: 140px;
+    height: 210px;
+}
+
+/* Card Rarity Borders & Effects */
+.card.rarity-n {
+    border: 2px solid var(--rarity-n);
+    box-shadow: 0 2px 8px rgba(128, 128, 128, 0.3);
+}
+
+.card.rarity-r {
+    border: 2px solid var(--rarity-r);
+    box-shadow: 0 2px 8px rgba(46, 204, 113, 0.4);
+}
+
+.card.rarity-sr {
+    border: 2px solid var(--rarity-sr);
+    box-shadow: 0 2px 10px rgba(52, 152, 219, 0.5);
+}
+
+.card.rarity-ssr {
+    border: 2px solid var(--rarity-ssr);
+    box-shadow: 0 2px 12px rgba(155, 89, 182, 0.5);
+}
+
+.card.rarity-ur {
+    border: 2px solid var(--rarity-ur);
+    box-shadow: 0 2px 15px rgba(243, 156, 18, 0.6);
+    animation: urCardGlow 2s ease-in-out infinite;
+}
+
+@keyframes urCardGlow {
+    0%, 100% {
+        box-shadow: 0 2px 15px rgba(243, 156, 18, 0.6);
+    }
+    50% {
+        box-shadow: 0 2px 25px rgba(243, 156, 18, 0.9), 0 0 40px rgba(243, 156, 18, 0.4);
+    }
+}
+
+/* SSR shimmer effect */
+.card.rarity-ssr::before,
+.card.rarity-ur::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%
+    );
+    animation: cardShimmer 3s ease-in-out infinite;
+    z-index: 10;
+    pointer-events: none;
+}
+
+@keyframes cardShimmer {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+}
+
+/* Card Image Area */
+.card .card-image {
+    position: relative;
+    height: 60%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(61, 43, 94, 0.8) 0%, rgba(45, 27, 78, 0.6) 100%);
+}
+
+.card .card-portrait {
+    font-size: 48px;
+    z-index: 1;
+}
+
+.card-small .card-portrait { font-size: 32px; }
+.card-large .card-portrait { font-size: 72px; }
+
+/* Card Level Badge */
+.card .card-level {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffd700;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    z-index: 5;
+}
+
+/* Card Element Badge */
+.card .card-element {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 16px;
+    z-index: 5;
+}
+
+.card-small .card-element { font-size: 12px; }
+.card-large .card-element { font-size: 20px; }
+
+/* Card Realm Badge */
+.card .card-realm {
+    position: absolute;
+    bottom: 24px;
+    right: 4px;
+    font-size: 8px;
+    font-weight: bold;
+    padding: 2px 5px;
+    background: linear-gradient(135deg, rgba(107, 63, 160, 0.9) 0%, rgba(74, 40, 112, 0.9) 100%);
+    border: 1px solid #8b5fc0;
+    border-radius: 3px;
+    color: #ffd700;
+    z-index: 5;
+}
+
+/* Card Stars */
+.card .card-stars {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1px;
+    z-index: 5;
+}
+
+.card .card-star {
+    font-size: 10px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.card .card-star.filled {
+    color: #ffd700;
+}
+
+.card .card-star.empty {
+    color: #404040;
+}
+
+.card-small .card-star { font-size: 7px; }
+.card-large .card-star { font-size: 14px; }
+
+/* Card Info Area */
+.card .card-info {
+    height: 40%;
+    padding: 6px;
+    background: linear-gradient(180deg, #1a0a2e 0%, #0f0f23 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card .card-name {
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+    text-align: center;
+}
+
+.card-small .card-name { font-size: 8px; }
+.card-large .card-name { font-size: 14px; }
+
+.card .card-stats {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    font-size: 9px;
+}
+
+.card-small .card-stats { font-size: 7px; gap: 4px; }
+.card-large .card-stats { font-size: 12px; gap: 12px; }
+
+.card .card-stat {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.card .card-stat.atk { color: #e74c3c; }
+.card .card-stat.def { color: #3498db; }
+
+/* Card Lock & Favorite Icons */
+.card .card-lock,
+.card .card-favorite {
+    position: absolute;
+    font-size: 14px;
+    z-index: 5;
+}
+
+.card .card-lock {
+    bottom: 4px;
+    left: 4px;
+}
+
+.card .card-favorite {
+    bottom: 4px;
+    right: 4px;
+}
+
+/* Card Selection */
+.card.selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8) !important;
+}
+
+.card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    color: #4ade80;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 20;
+}
+
+/* Card Disabled State */
+.card.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* ==================== */
+/* CARD GRIDS & LISTS */
+/* ==================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 10px;
+}
+
+.card-grid.compact {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.card-grid.large {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+/* Card List View */
+.card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: linear-gradient(180deg, #2d1b4e 0%, #1a0a2e 100%);
+    border: 2px solid #5d3b8e;
+    border-radius: 10px;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card-list-item:active {
+    transform: scale(0.98);
+}
+
+.card-list-item.rarity-n { border-color: var(--rarity-n); }
+.card-list-item.rarity-r { border-color: var(--rarity-r); }
+.card-list-item.rarity-sr { border-color: var(--rarity-sr); }
+.card-list-item.rarity-ssr { border-color: var(--rarity-ssr); }
+.card-list-item.rarity-ur { border-color: var(--rarity-ur); }
+
+.card-list-item .card-thumb {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #3d2b5e 0%, #2d1b4e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    border: 2px solid inherit;
+}
+
+.card-list-item .card-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-list-item .card-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-list-item .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #a0a0a0;
+}
+
+.card-list-item .card-stats {
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+}
+
+/* ==================== */
+/* CARD SUMMON ANIMATION */
+/* ==================== */
+
+.summon-card-container {
+    perspective: 1000px;
+    width: 140px;
+    height: 210px;
+    margin: 0 auto;
+}
+
+.summon-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: cardFlip 1s ease-out forwards;
+}
+
+@keyframes cardFlip {
+    0% {
+        transform: rotateY(0deg) scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: rotateY(90deg) scale(1.2);
+    }
+    100% {
+        transform: rotateY(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+.summon-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: linear-gradient(135deg, #4a2870 0%, #2d1b4e 100%);
+    border: 3px solid #6b3fa0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.summon-card-back::before {
+    content: '?';
+    font-size: 80px;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+/* Rarity reveal effects */
+.summon-reveal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    pointer-events: none;
+}
+
+.summon-reveal.rarity-ssr .summon-bg,
+.summon-reveal.rarity-ur .summon-bg {
+    animation: rarityFlash 0.5s ease-out;
+}
+
+@keyframes rarityFlash {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.summon-reveal.rarity-ssr .summon-bg {
+    background: radial-gradient(circle, rgba(155, 89, 182, 0.8) 0%, transparent 70%);
+}
+
+.summon-reveal.rarity-ur .summon-bg {
+    background: radial-gradient(circle, rgba(243, 156, 18, 0.9) 0%, transparent 70%);
+}
+
+/* ==================== */
+/* CARD ENHANCE/EVOLVE */
+/* ==================== */
+
+.enhance-card-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.enhance-arrow {
+    font-size: 32px;
+    color: #ffd700;
+    animation: arrowPulse 1s ease-in-out infinite;
+}
+
+@keyframes arrowPulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.2); opacity: 1; }
+}
+
+.enhance-result-card {
+    position: relative;
+}
+
+.enhance-result-card::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 2px dashed #ffd700;
+    border-radius: 12px;
+    animation: dashedBorder 2s linear infinite;
+}
+
+@keyframes dashedBorder {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Material slots */
+.material-slots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 0;
+}
+
+.material-slot {
+    width: 60px;
+    height: 90px;
+    border: 2px dashed #5d3b8e;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(45, 27, 78, 0.3);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.material-slot:hover {
+    border-color: #8b5fc0;
+    background: rgba(45, 27, 78, 0.5);
+}
+
+.material-slot.filled {
+    border-style: solid;
+}
+
+.material-slot .slot-plus {
+    font-size: 24px;
+    color: #5d3b8e;
+}
+
+.material-slot .slot-label {
+    font-size: 9px;
+    color: #5d3b8e;
+    margin-top: 4px;
+}
+
+/* ==================== */
+/* COLLECTION FILTERS */
+/* ==================== */
+
+.collection-filters {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 2px solid #5d3b8e;
+    background: transparent;
+    color: #a0a0a0;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.filter-btn.active {
+    background: #6b3fa0;
+    border-color: #8b5fc0;
+    color: #fff;
+}
+
+.filter-btn.rarity-n.active { background: var(--rarity-n); border-color: var(--rarity-n); }
+.filter-btn.rarity-r.active { background: var(--rarity-r); border-color: var(--rarity-r); }
+.filter-btn.rarity-sr.active { background: var(--rarity-sr); border-color: var(--rarity-sr); }
+.filter-btn.rarity-ssr.active { background: var(--rarity-ssr); border-color: var(--rarity-ssr); }
+.filter-btn.rarity-ur.active { background: var(--rarity-ur); border-color: var(--rarity-ur); }
+
+/* Collection stats */
+.collection-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    margin: 10px;
+}
+
+.collection-stat {
+    text-align: center;
+}
+
+.collection-stat-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.collection-stat-label {
+    font-size: 10px;
+    color: #a0a0a0;
+}
